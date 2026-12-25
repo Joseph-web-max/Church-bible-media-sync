@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="church-scripture-icon.svg" type="image/svg+xml"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Church Scripture">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://ntfy.sh; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#050a14" id="metaTheme"><script>(function(){var r=document.documentElement;try{var p=localStorage.getItem('cs_theme');if(p!=='light'&&p!=='dark')p='system';var d=p==='dark'||(p==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);r.setAttribute('data-theme',d?'dark':'light');r.setAttribute('data-pref',p);}catch(e){r.setAttribute('data-theme','dark');}})();</script>
 <title>Church Scripture — Projector</title>
@@ -33,6 +34,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 body:hover #hint,body:hover #themeBtn,#themeBtn:focus-visible{opacity:1}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.pwa-install-btn{width:auto!important;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid var(--accent-text,#5eead4);border-radius:10px;background:var(--sel,#12384a);color:var(--accent-text,#5eead4);font-weight:700;font-size:.9rem;white-space:nowrap}
+.pwa-install-btn[hidden]{display:none!important}
+.pwa-install-btn:hover{filter:brightness(1.12)}
 </style>
 </head>
 <body>
@@ -466,5 +471,5 @@ addEventListener('resize', () => {
   apply(getPref());
 })();
 </script>
-</body>
+<script src="install.js" defer></script></body>
 </html>
